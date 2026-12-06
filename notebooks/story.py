@@ -276,11 +276,11 @@ def _(PAPER, SEQS, STYLE, gt, plt, traj):
 @app.cell
 def _(CORE, plt, slices):
     # one map per system is required; slots of systems without results yet stay as labelled placeholders
-    MAP_SLOTS = [*CORE.items(), ("glim", "GLIM"), ("orb_slam3", "ORB-SLAM3"), ("tbd", "5th system")]
+    MAP_SLOTS = [*CORE.items(), ("glim", "GLIM"), ("orb_slam3", "ORB-SLAM3")]
 
     def fig_maps(seq="Dynamic01"):
         sl = slices[seq]
-        fig, axes = plt.subplots(1, len(MAP_SLOTS), figsize=(7.16, 1.15), sharex=True, sharey=True)
+        fig, axes = plt.subplots(1, len(MAP_SLOTS), figsize=(7.16, 1.05), sharex=True, sharey=True)
         for ax, (slug, name) in zip(axes, MAP_SLOTS):
             ax.scatter(*sl["reference"].T, s=0.005, c="0.75", rasterized=True)
             if slug in sl:
