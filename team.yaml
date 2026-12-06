@@ -34,13 +34,13 @@ members:
     hardware: RTX 3050 Ti Laptop 4 GB / i7-11370H, Docker Desktop (WSL2)
 
   - name: Viktoriia Ovdiienko
-    slug: null          # TODO: choose your system
-    system: null
-    paper: null
-    sensors: []
-    alignment: null
-    loop_closure: null
-    hardware: null
+    slug: mast3r_slam
+    system: MASt3R-SLAM
+    paper: murai2025mast3rslam
+    sensors: [rgb]
+    alignment: sim3
+    loop_closure: true
+    hardware: RTX 3080 Ti Laptop (16 GB) / H200 GPU cluster
 
   - name: Jiayi Zhou
     slug: null          # TODO: choose your system
@@ -102,13 +102,3 @@ extras:
     alignment: se3
     loop_closure: false
     hardware: RTX 3080 Ti Laptop host (CPU only), WSL2 Docker
-
-  # RGB-only deep dive 2: foundation model on image pairs.
-  - owner: Elias Bitsch
-    slug: mast3r_slam
-    system: MASt3R-SLAM
-    paper: murai2025mast3rslam
-    sensors: [rgb]
-    alignment: sim3
-    loop_closure: true
-    hardware: RTX 3080 Ti Laptop (16 GB) / H200 GPU cluster
