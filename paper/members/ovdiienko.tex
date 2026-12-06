@@ -1,7 +1,14 @@
-% Viktoriia Ovdiienko - system to be chosen. Edit only this file, main.tex pulls it in with \input.
+% Viktoriia Ovdiienko - MASt3R-SLAM (monocular RGB). Edit only this file, main.tex pulls it in with \input.
 % sota: 2-3 sentences on the system, with a citation in references.bib.
 % methods: configuration and any deviation from the defaults.
 % results: 1-2 sentences per research question.
-\newcommand{\ovdiienkoSota}{\todo{Viktoriia: chosen system in 2--3 sentences.}}
-\newcommand{\ovdiienkoMethods}{\todo{Viktoriia: configuration and deviations from the defaults.}}
-\newcommand{\ovdiienkoResults}{\todo{Viktoriia: results on the three sequences.}}
+% Sources: results/summary.csv (ATE, scale), paper/tables/results.tex (F-score, correct rate),
+% results/mast3r_slam/Varying-illu01/run_0*/mast3r_slam/{log.txt,traj.txt} with results/cache/light_Varying-illu01.csv
+% (dark = more than 80 % near-black pixels). Log semantics checked in upstream code at e6f4e3d: "Skipped frame N" is printed
+% when fewer than tracking.min_match_frac (5 %) of the pixels match and switches to relocalisation mode; relocalisation
+% prints nothing while retrieval finds no candidate keyframe; the mode only ends with "Success! Relocalized".
+% NOTE: overlaps with MASt3R-SLAM sentences Elias wrote directly in main.tex (State of the Art, Systems, RQ1-RQ3); agree with
+% him which copy stays before both go into the 3 pages.
+\newcommand{\ovdiienkoSota}{MASt3R-SLAM~\cite{murai2025mast3rslam} builds on MASt3R~\cite{leroy2024mast3r}, which predicts dense point maps and matching features for an image pair. Each frame is tracked against the current keyframe by minimising ray errors on these matches, and a new keyframe is added when less than a third of the pixels match. The keyframes form a graph that is optimised globally, with loop and relocalisation candidates found by image retrieval; if fewer than 5\,\% of the pixels match, tracking is declared lost and the following frames are relocalised until one matches a retrieved keyframe.}
+\newcommand{\ovdiienkoMethods}{MASt3R-SLAM (authors' code, commit \texttt{e6f4e3d}) runs uncalibrated with the default configuration on all 30\,Hz images; the only change is that its image loader also reads JPEG files. It saves keyframe poses only, which are aligned with Sim(3), and needs 2.4 to 4.0 times the sequence duration.}
+\newcommand{\ovdiienkoResults}{In normal light MASt3R-SLAM reaches 0.33 and 0.41\,m ATE on D and S; its Sim(3) scale is 1.7 on all sequences, so despite the metric MASt3R checkpoint its uncalibrated trajectory is about 40\,\% too short. On V it declares tracking lost at the start of four of the five dark phases (12.0, 40.3, 101.2 and 132.3\,s); only in the second does it first add 46 keyframes on near-black images. It relocalises three times (36.5, 82.6 and 119.6\,s), but stays lost through the 16\,s of light between the second and third blackout and after the last one; 86\,\% of its relocalisation attempts retrieve at least one of the near-black keyframes as a candidate. Its loss is therefore visible: it is in relocalisation mode for 96\,\% of the dark time, but also for 40 of the 84 lit seconds, and all five runs show the same events.}
